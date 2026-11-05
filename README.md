@@ -58,7 +58,7 @@ Cost control: the AI step runs only when something changed, with Opus once a wee
 
 ## Recent work (November 2026)
 
-### 1. Took over day-to-day operation of the automation (Nov 2)
+### 1. Took on day-to-day operation of the automation (Nov 2)
 - Checked the live system against its documentation and confirmed it was healthy: 120 of 120 searches succeeding, nightly backups current.
 - Found two changes the documentation hadn't caught up with: a new email sender address, and features still being added. I set up my own access to the code and hosting and agreed a pause on parallel code changes so the two of us wouldn't overwrite each other.
 
@@ -68,10 +68,15 @@ I scanned both production repositories, including their full git history. That t
 - Removed the remaining key file and blocked those file names in `.gitignore`.
 - Found that the website's pre-commit safety check **was silently skipped on macOS**, because the hook file had lost its executable bit. Fixed it.
 - Added a secret scan to the website's deploy check, so a new key can't be committed through the hook again.
-- Removed a hard-coded fallback admin password from the website server, along with its line in the README. Login now fails closed if the password setting is missing.
+- Found a hard-coded fallback admin password in the website server and removed its line from the README. The code fix (login fails closed if the password setting is missing) is ready on a branch. It ships once I've confirmed the production password setting exists, so the admin app my mom relies on can't lock her out.
 
 ### 3. Traced the AI coach's email path
 After the sender change, the brain sends its packet to the coach and expects the coach's reply in **the same inbox**. The brain only accepts coach email that passes SPF/DKIM checks, and email an account sends to itself may not carry those results. If it doesn't, the brain would silently ignore every coach update. I documented the risk and a one-run test before re-enabling the coach.
+
+### 4. Found two silent failures in production logs (Nov 4)
+Neither one crashed anything or sent an alert, so nobody had noticed.
+- **The admin app's Messages tab had been failing since at least Oct 30.** The website created its database tables only when the database file was brand new, so a table added to the code later never reached the live database. I made the table setup run on every start (it only adds missing tables, so existing data is untouched), added a regression test that reproduces the old database, and deployed it.
+- **The scraper's daily flight-price collection had failed every day since at least Oct 27.** The code writes columns the table doesn't have. Fixing it means changing the scraper's database, so the plan is to back it up first and migrate it carefully rather than patch it live.
 
 ---
 
@@ -101,6 +106,7 @@ python -m unittest discover -s tests
 
 ## What's next
 - Get the leaked keys rotated by the account owner and confirm they're no longer used.
+- Back up the scraper database, then migrate the flight-price table so that collection works again.
 - Run the coach once, confirm its reply passes the brain's sender check, then turn it back on.
 - Turn on text-message alerts to my mom's phone for each new website inquiry.
 - Add CI so the deploy check also runs on GitHub, not only on whoever's laptop commits.
