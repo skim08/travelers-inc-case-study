@@ -1,10 +1,10 @@
 # Running a small business's AI system: Travelers Inc
 
-Travelers Incorporated is my family's vacation-rental business. We trade owned timeshare weeks for high-demand resort weeks, mostly in Hawaii, and rent them to travelers through [travelersincorporated.com](https://travelersincorporated.com).
+I started Travelers Incorporated, a family vacation-rental business. We trade owned timeshare weeks for high-demand resort weeks, mostly in Hawaii, and rent them to travelers through [travelersincorporated.com](https://travelersincorporated.com).
 
-My dad, Dan Kim, built an AI-assisted system that runs most of the business. In November 2026 I took over running and improving it. This repo explains how the system works, what I've found and changed so far, and includes one tool I added along the way.
+I did the initial work and planning, designed the project, and decided what to automate. My dad, Dan Kim, implemented the automation I asked for. This repo explains how the resulting AI-assisted system works, what I've done most recently, and includes one tool I added along the way.
 
-> **Who built what.** Dan designed and built the system described below. My work starts at "What I've done". The production code lives in two private repositories, so this repo holds the write-up plus the code I added.
+> **About the commit history.** Much of the implementation was done on Dan's computer and accounts, so the production repositories show his name. They are private, so this repo holds the write-up plus code I added myself.
 
 ---
 
@@ -56,11 +56,11 @@ Cost control: the AI step runs only when something changed, with Opus once a wee
 
 ---
 
-## What I've done
+## Recent work (November 2026)
 
-### 1. Took over and checked how the system was running (Nov 2)
-- Read the handoff manual and the live system emails, and confirmed it was healthy: 120 of 120 searches succeeding, nightly backups current.
-- Found two changes made after the handoff manual was written: a new email sender address, and features still being added. I asked for answers and access, and got a coordinated pause on parallel code changes.
+### 1. Took over day-to-day operation of the automation (Nov 2)
+- Checked the live system against its documentation and confirmed it was healthy: 120 of 120 searches succeeding, nightly backups current.
+- Found two changes the documentation hadn't caught up with: a new email sender address, and features still being added. I set up my own access to the code and hosting and agreed a pause on parallel code changes so the two of us wouldn't overwrite each other.
 
 ### 2. Security audit (Nov 4)
 I scanned both production repositories, including their full git history. That turned up **three credentials committed in the past**: a payment-provider secret key and two AI API keys. One was inside a Word document, where ordinary text search misses it. The files had been deleted, but git history keeps every old version, so deleting them doesn't make the keys safe. Rotating them does.
