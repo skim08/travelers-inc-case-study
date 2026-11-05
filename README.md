@@ -38,7 +38,7 @@ flowchart LR
 
 ### The brain's key idea: the data decides, not the AI
 
-Every belief the brain holds carries a **SQL test**, one read-only query that returns one number and an expectation such as `>= 0.6`. Code re-runs the tests, and *code*, not the language model, promotes or refutes beliefs:
+I designed the brain around one rule: the AI may propose ideas, but only data can prove them. Dan implemented it. Every belief the brain holds carries a **SQL test**, one read-only query that returns one number and an expectation such as `>= 0.6`. Code re-runs the tests, and *code*, not the language model, promotes or refutes beliefs:
 
 | Level | Requirement |
 |---|---|
