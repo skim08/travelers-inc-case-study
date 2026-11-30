@@ -4,7 +4,7 @@ I started Travelers Incorporated, a family vacation-rental business. We trade ow
 
 I did the initial work and planning, designed the system, and decided what to automate. My dad, Dan Kim, implemented much of the original automation to my specs. Since November I've been building and running it myself. This repo explains how it works and what I built, and includes one tool I wrote.
 
-> **About the commit history.** The production code lives in two private repositories under my dad's GitHub account. I often work from his computer because its internet is faster, so commits made there show his name, including those for the November features below that I built. This repo is the public write-up, plus code I can share.
+> **About the commit history.** The production code lives in two private repositories under my dad's GitHub account. I often work from his computer because its internet is faster, so commits made there show his name, including those for the November features below that I built. The inventory monitor's first commit (March 17, 2026) was made from my own GitHub account, [serenakimkim](https://github.com/serenakimkim). This repo is the public write-up, plus code I can share.
 
 ---
 
@@ -27,6 +27,18 @@ I did the initial work and planning, designed the system, and decided what to au
 | This write-up, `secret_scan.py` and its tests | this repo (public) |
 
 The production repos stay private because they hold the business's exchange-account automation and guest-data handling. This page covers both.
+
+### Timeline
+
+| When | Milestone |
+|---|---|
+| Mar 17, 2026 | Inventory monitor goes live on Render |
+| Mar 18 | First version of the brain: a tiered knowledge base and a daily intelligence email |
+| Mar 22 | Website v1.0 |
+| Apr 4 | Outcome tracking: the brain starts testing and disconfirming its own beliefs |
+| Apr 25 | Intel engine v2: scheduled Claude research runs feed the brain, and the database is backed up to GitHub daily |
+| Oct 2026 | Brain v3: every belief needs a SQL data test; code, not the AI, promotes or refutes |
+| Nov 2026 | The six features and the security audit below |
 
 ---
 
