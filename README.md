@@ -4,7 +4,7 @@ I started Travelers Incorporated, a family vacation-rental business. We trade ow
 
 I did the initial work and planning, designed the system, and decided what to automate. My dad, Dan Kim, implemented much of the original automation to my specs. Since November I've been building and running it myself. This repo explains how it works and what I built, and includes one tool I wrote.
 
-> **About the commit history.** The production code lives in two private repositories under my dad's GitHub account, and most of it was written on his computer, so the commits show his name, including the November features below that I built. This repo is the public write-up, plus code I can share.
+> **About the commit history.** The production code lives in two private repositories under my dad's GitHub account. I often work from his computer because its internet is faster, so commits made there show his name, including those for the November features below that I built. This repo is the public write-up, plus code I can share.
 
 ---
 
@@ -12,11 +12,11 @@ I did the initial work and planning, designed the system, and decided what to au
 
 | | |
 |---|---|
-| Live website | 3 languages (English, Japanese, Korean), 250+ generated pages, Stripe bookings, AI concierge, daily admin app |
+| Live website | 3 languages (English, Japanese, Korean), 200+ generated pages, Stripe bookings, AI concierge, daily admin app |
 | Website code | ~20,500 lines of Python, **138 automated tests**, deploy blocked if any check fails |
 | Inventory monitor | ~18,300 lines of Python, runs about every 25 minutes around the clock; 680+ resort weeks and 100,000+ sightings recorded |
 | AI cost | about $0.08–0.22 a day, under a hard monthly cap |
-| What I built in November | 3 features, ~4,300 lines, 55 tests, plus a security audit (below) |
+| What I built in November | 6 features, ~6,500 lines, 64 tests, 6 Japanese guides, plus a security audit (below) |
 
 ---
 
@@ -76,7 +76,7 @@ To keep costs down, the AI step runs only when something changed, using Opus onc
 ## What I built in November 2026
 
 ### 1. Opportunity map: where to trade, ranked by expected rent
-*~1,000 lines, 10 tests*
+*~1,000 lines, 8 tests*
 
 The exchange decides which weeks we *can* get; the question is which ones are worth taking. The map answers it week by week for the next ~15 months.
 
@@ -94,7 +94,7 @@ My mom had years of guests in spreadsheets and email. I built her a guest list a
 - Guest profiles are built from data we already keep (rented weeks, website inquiries, imported client lists), so nobody types anything twice.
 - **Five notes a week, not 150 suggestions.** Each week it picks the few guests with the best odds of a reply or a rebooking: two weeks after a stay ("how was it?"), their usual month coming up, a week opening at their resort, a Hawaii local when something opens on their island, a regular we haven't heard from.
 - Notes are written in my mom's own voice, taken from her real emails: short and polite, with no prices, links, discounts or urgency. **Nothing sends by itself.** She reads each note and taps Send.
-- Group emails go out as individual notes from her name, spaced through the day, and anyone written to in the last three weeks is skipped. Every email has one-click unsubscribe plus the address and Hawaii license details the law requires.
+- Group emails go out as individual notes from her name, spaced through the day, and anyone written to in the last three weeks is skipped. Every email has one-click unsubscribe, and offer emails carry the mailing address and Hawaii license number the law requires.
 - **Guest data never touches git.** To get the 2021–2027 client list onto the server, I set up an encrypted drop: the server makes a key pair on its own disk and publishes only the public key, so a list encrypted to it (RSA-OAEP + AES-256-GCM) can pass through the repo and only the server can read it.
 
 ### 3. Social autopilot: four platforms, no AI cost on the server
@@ -105,7 +105,28 @@ My mom had years of guests in spreadsheets and email. I built her a guest list a
 - Every Sunday the server emails a digest of what went out, with likes, replies, views and new comments. The next weekly run learns from it.
 - The server itself makes no AI calls, so the system adds no API charges.
 
-### 4. Security audit and production fixes
+### 4. Spreadsheet sync: my mom keeps her spreadsheet, the website keeps up
+*~1,500 lines, 9 tests*
+
+My mom tracks rentals in her own spreadsheet. Instead of asking her to retype every change in the admin app, I made the app read the spreadsheet.
+
+- She can upload it in the app, or just email it from her phone. The site reads it within about 10 minutes and replies with what changed.
+- Each row is matched to a website week by resort, check-in date (±1 day) and bedroom count. Rented weeks, prices, renters and reservation numbers update from the sheet.
+- **Conservative by design.** A spreadsheet never deletes anything, a blank cell never un-rents a week, and when the sheet is behind the app (still showing a price the app already replaced) it keeps the app's value and says so.
+- She sees a preview before anything applies, and every update can be undone field by field.
+
+### 5. Trade desk: swap ideas from our own bookings
+*~740 lines in the inventory monitor, 2 tests on the website side*
+
+- The website now sends the monitor a daily packet of our bookings (no guest details). That lets the monitor suggest **swaps**: trading a week we hold for one the exchange just showed, when the switch is worth at least $1,000.
+- Each idea is valued as expected rent × chance it rents, using our pricing, how crowded that week is, lead time and weather. The alert email shows the math, the reasons and the risks, and the system tracks whether each idea was taken, gone or expired.
+- Added a wide sweep of 16 more exchange destinations every two hours. It feeds the brain and the opportunity map without flooding the family's alert emails.
+
+### 6. Japanese-market content
+- Wrote 6 Japanese guides for the site's blog in November: a resort guide, a booking-to-check-in walkthrough with an FAQ, a first-day grocery list for the full kitchen, a kids' comparison of Ko Olina and Waikiki, a three-generation trip checklist, and the lodging math with a weak yen.
+- Taught the AI concierge to search in Japanese. Japanese text has no spaces between words, so it now matches on overlapping two-character chunks.
+
+### 7. Security audit and production fixes
 - **Scanned both production repos, including their full git history.** Found three credentials committed in the past (a payment-provider key and two AI API keys), one hidden inside a Word document where ordinary text search misses it. Deleting a file doesn't remove it from git history; only rotating the key with its provider does. I reported each key by its last four characters only, so the owner could match it without the full key being copied anywhere, and blocked those file names in `.gitignore`.
 - **Found the website's pre-commit safety check was silently skipped on macOS** because the hook had lost its executable bit. Fixed it, and added a secret scan to the deploy check so a new key can't be committed again.
 - **Replaced a hard-coded fallback admin password with a fail-closed check.** I confirmed the production setting first, so my mom couldn't be locked out of the app she uses every day.
