@@ -18,6 +18,16 @@ I did the initial work and planning, designed the system, and decided what to au
 | AI cost | about $0.08–0.22 a day, under a hard monthly cap |
 | What I built in November | 6 features, ~6,500 lines, 64 tests, 6 Japanese guides, plus a security audit (below) |
 
+### Where the code lives
+
+| Part | Repository |
+|---|---|
+| Website, admin app, opportunity map, Guests, social autopilot, spreadsheet sync | private production repo #1 |
+| Inventory monitor, brain, coach packet, trade desk | private production repo #2 |
+| This write-up, `secret_scan.py` and its tests | this repo (public) |
+
+The production repos stay private because they hold the business's exchange-account automation and guest-data handling. This page covers both.
+
 ---
 
 ## The system
