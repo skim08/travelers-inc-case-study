@@ -1,8 +1,8 @@
 # Running a small business's AI system: Travelers Inc
 
-I started Travelers Incorporated, a family vacation-rental business. We trade owned timeshare weeks for high-demand resort weeks, mostly in Hawaii, and rent them to travelers through **[travelersincorporated.com](https://travelersincorporated.com)**.
+Travelers Incorporated is my family's vacation-rental business, family-run since 2008. We trade owned timeshare weeks for high-demand resort weeks, mostly in Hawaii, and rent them to travelers through **[travelersincorporated.com](https://travelersincorporated.com)**.
 
-I did the initial work and planning, designed the system, and decided what to automate. My dad, Dan Kim, implemented much of the original automation to my specs. Since November I've been building and running it myself. This repo explains how it works and what I built, and includes one tool I wrote.
+In 2026 I started the project to run it with software and AI: the inventory monitor, the AI "brain" and the new website. I did the initial work and planning, designed the system, and decided what to automate. My dad, Dan Kim, implemented much of the original automation to my specs. Since November I've been building and running it myself. This repo explains how it works and what I built, and includes one tool I wrote.
 
 > **About the commit history.** The production code lives in two private repositories under my dad's GitHub account. I often work from his computer because its internet is faster, so commits made there show his name, including those for the November features below that I built. The inventory monitor's first commit (March 17, 2026) was made from my own GitHub account, [serenakimkim](https://github.com/serenakimkim). This repo is the public write-up, plus code I can share.
 
